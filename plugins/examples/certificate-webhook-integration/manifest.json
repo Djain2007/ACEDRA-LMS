@@ -1,0 +1,22 @@
+{
+  "id": "certificate-webhook-integration",
+  "name": "Certificate Webhook Dispatcher",
+  "version": "1.0.0",
+  "description": "Formats verifiable credential payloads and emits outbound audit events when certificates are issued.",
+  "author": "Acedra Ecosystem Team",
+  "license": "Apache-2.0",
+  "minAcedraVersion": "1.0.0",
+  "category": "Integrations",
+  "entry": "index.js",
+  "permissions": ["logger", "config.read", "certificates.read", "webhooks.outbound"],
+  "hooks": ["onCertificateIssued", "onEvent"],
+  "dependencies": [],
+  "settingsSchema": [
+    {
+      "key": "includeGrade",
+      "label": "Include Score Summary",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

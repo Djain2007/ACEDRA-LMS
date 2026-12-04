@@ -1,0 +1,90 @@
+:root {
+  /* Core Institutional Brand Tokens (overridden dynamically per institution) */
+  --acedra-primary: #172B4D;
+  --acedra-primary-interactive: #315B91;
+  --acedra-primary-hover: #264975;
+  --acedra-primary-subtle: #EDF2F8;
+  --acedra-primary-foreground: #FFFFFF;
+  --acedra-secondary: #475569;
+  --acedra-accent: #2563EB;
+  --acedra-accent-foreground: #FFFFFF;
+
+  /* Surface & Canvas Tokens */
+  --acedra-bg: #F7F8FA;
+  --acedra-surface: #FFFFFF;
+  --acedra-surface-subtle: #F1F4F8;
+  --acedra-surface-elevated: #FFFFFF;
+  --acedra-border: #E5E9F0;
+  --acedra-border-strong: #CBD5E1;
+
+  /* Typography Tokens */
+  --acedra-text-primary: #202938;
+  --acedra-text-secondary: #667085;
+  --acedra-text-muted: #8A94A6;
+
+  /* Semantic Status Tokens */
+  --acedra-success: #16845B;
+  --acedra-success-bg: #ECFDF5;
+  --acedra-success-border: #A7F3D0;
+
+  --acedra-warning: #B7791F;
+  --acedra-warning-bg: #FFFBEB;
+  --acedra-warning-border: #FDE68A;
+
+  --acedra-error: #C43D3D;
+  --acedra-error-bg: #FEF2F2;
+  --acedra-error-border: #FECACA;
+  --acedra-danger: #C43D3D;
+  --acedra-danger-bg: #FEF2F2;
+
+  --acedra-info: #2563EB;
+  --acedra-info-bg: #EFF6FF;
+  --acedra-info-border: #BFDBFE;
+
+  /* Layout & Motion */
+  --acedra-sidebar-width: 240px;
+  --acedra-sidebar-collapsed-width: 64px;
+  --acedra-topbar-height: 56px;
+  --acedra-radius-sm: 6px;
+  --acedra-radius-md: 8px;
+  --acedra-radius-lg: 10px;
+  --acedra-transition: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --acedra-shadow-sm: 0 1px 2px 0 rgba(16, 24, 40, 0.04);
+  --acedra-shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.08);
+  --acedra-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-theme='dark'] {
+  --acedra-primary-subtle: rgba(49, 91, 145, 0.2);
+  --acedra-bg: #0D1117;
+  --acedra-surface: #141A23;
+  --acedra-surface-subtle: #1C2431;
+  --acedra-surface-elevated: #1A222E;
+  --acedra-border: #263042;
+  --acedra-border-strong: #37465E;
+
+  --acedra-text-primary: #EDF2F7;
+  --acedra-text-secondary: #94A3B8;
+  --acedra-text-muted: #64748B;
+
+  --acedra-success: #34D399;
+  --acedra-success-bg: rgba(22, 132, 91, 0.16);
+  --acedra-success-border: rgba(52, 211, 153, 0.3);
+
+  --acedra-warning: #FBBF24;
+  --acedra-warning-bg: rgba(183, 121, 31, 0.16);
+  --acedra-warning-border: rgba(251, 191, 36, 0.3);
+
+  --acedra-error: #F87171;
+  --acedra-error-bg: rgba(196, 61, 61, 0.16);
+  --acedra-error-border: rgba(248, 113, 113, 0.3);
+  --acedra-danger: #F87171;
+  --acedra-danger-bg: rgba(196, 61, 61, 0.16);
+
+  --acedra-info: #60A5FA;
+  --acedra-info-bg: rgba(37, 99, 235, 0.16);
+  --acedra-info-border: rgba(96, 165, 250, 0.3);
+
+  --acedra-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+  --acedra-shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--acedra-border);
+  }
+
+  html {
+    font-family: var(--acedra-font-sans);
+    background-color: var(--acedra-bg);
+    color: var(--acedra-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--acedra-bg);
+    color: var(--acedra-text-primary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--acedra-primary-interactive);
+    outline-offset: 2px;
+  }
+}
+
+.acedra-prose {
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: var(--acedra-text-primary);
+  max-width: 74ch;
+}
+
+.acedra-prose h1,
+.acedra-prose h2,
+.acedra-prose h3 {
+  font-weight: 600;
+  color: var(--acedra-text-primary);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.acedra-prose p {
+  margin-bottom: 1em;
+}
+
+.acedra-prose ul,
+.acedra-prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1em;
+}
+
+.acedra-prose ul {
+  list-style-type: disc;
+}
+
+.acedra-prose ol {
+  list-style-type: decimal;
+}
+
+.acedra-prose code {
+  background: var(--acedra-surface-subtle);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.acedra-prose pre {
+  background: var(--acedra-surface-subtle);
+  border: 1px solid var(--acedra-border);
+  border-radius: var(--acedra-radius-md);
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

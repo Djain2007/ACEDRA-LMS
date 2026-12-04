@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cross-platform-ci:
+    name: ${{ matrix.os }} (Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: "22"
+          - os: ubuntu-latest
+            node: "20"
+          - os: windows-latest
+            node: "22"
+          - os: macos-latest
+            node: "22"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies from lockfile
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Unit & integration tests (PGlite)
+        run: npm run test
+
+      - name: Release & repository integrity check
+        run: npm run verify:release
+
+      - name: Validate database migration on clean PGlite
+        run: npm run db:migrate
+        env:
+          DATABASE_URL: pglite://./.data/ci-pglite
+
+      - name: Production build
+        run: npm run build
+
+      - name: Clean-install end-to-end verification
+        if: matrix.node == '22'
+        run: node scripts/e2e-clean-install.mjs
+
+  postgres-integration:
+    name: PostgreSQL 16 Integration (Ubuntu)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: acedra_ci
+          POSTGRES_USER: acedra
+          POSTGRES_PASSWORD: acedra_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U acedra -d acedra_ci"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Apply Drizzle SQL migrations (tsx)
+        run: npm run db:migrate
+        env:
+          DATABASE_URL: postgres://acedra:acedra_ci_password@127.0.0.1:5432/acedra_ci
+
+      - name: Verify standalone production migrator idempotency
+        run: npm run db:migrate:prod
+        env:
+          DATABASE_URL: postgres://acedra:acedra_ci_password@127.0.0.1:5432/acedra_ci
+
+      - name: Run production build against PostgreSQL
+        run: npm run build
+        env:
+          DATABASE_URL: postgres://acedra:acedra_ci_password@127.0.0.1:5432/acedra_ci

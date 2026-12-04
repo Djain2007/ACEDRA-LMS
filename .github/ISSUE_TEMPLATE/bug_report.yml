@@ -1,0 +1,60 @@
+name: Bug Report
+description: Report a functional bug, installation error, or UI issue in Acedra LMS
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! **If you are reporting a security vulnerability, please STOP and follow [SECURITY.md](../../SECURITY.md) instead of opening a public issue.**
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear and concise description of what happened vs what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Fresh clone and `npm ci`
+        2. Run `npm run db:migrate`
+        3. Open `/setup` ...
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Ubuntu / Debian Linux
+        - Other Linux
+        - Windows 10 / 11
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Docker
+    validations:
+      required: true
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js Version
+      placeholder: "e.g., v22.14.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: db_driver
+    attributes:
+      label: Database Driver
+      options:
+        - PostgreSQL (external)
+        - PGlite (local dev)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output / Logs
+      render: shell

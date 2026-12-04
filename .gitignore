@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Next.js & TypeScript build outputs
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Runtime local database, backups & uploaded files
+.data/
+backups/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+.env.production
+!.env.example
+
+# Logs, coverage & test artifacts
+*.log
+coverage/
+playwright-report/
+test-results/
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json

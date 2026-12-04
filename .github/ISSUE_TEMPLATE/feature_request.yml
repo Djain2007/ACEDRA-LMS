@@ -1,0 +1,31 @@
+name: Feature Request
+description: Propose a new capability or enhancement for Acedra LMS
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the educational, administrative, or operational need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this working inside Acedra LMS.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - Setup & Administration
+        - Learning & Course Player
+        - Teaching & Assessments
+        - Email & Notifications
+        - Certificates & Credentials
+        - Plugins & Standards
+        - Documentation / DevOps
