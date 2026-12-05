@@ -76,7 +76,7 @@ Fresh installations launch directly into the neutral `/setup` wizard and adapt a
 
 1. **Clone the repository and install dependencies**:
    ```bash
-   git clone <YOUR_REPOSITORY_URL> acedra-lms
+   git clone https://github.com/Djain2007/ACEDRA-LMS acedra-lms
    cd acedra-lms
    npm ci
    ```
